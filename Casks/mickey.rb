@@ -1,6 +1,6 @@
 cask "mickey" do
-  version "0.5.1"
-  sha256 "36770c06dfacdff64caef458f5f7d0d72c6a404d98c11626dddf3eff027287fc"
+  version "0.6.0"
+  sha256 "0bca4d990d27b4915388acda319aaf70024d35e9ead4b466a061ed683b1370a6"
 
   url "https://github.com/Arrows78/Mickey/releases/download/v#{version}/Mickey-#{version}.zip"
   name "Mickey"
@@ -18,6 +18,9 @@ cask "mickey" do
 
   # Recordings in ~/Movies/Mickey are the user's files: they are never removed.
   zap trash: [
+    "~/Library/Containers/dev.labs.mickey",
+    "~/Library/Preferences/dev.labs.mickey.plist",
+    # Former bundle identifier (installs before the move to dev.labs.mickey).
     "~/Library/Containers/dev.local.mickey",
     "~/Library/Preferences/dev.local.mickey.plist",
   ]
